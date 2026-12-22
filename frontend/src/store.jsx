@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { api, lang as getLang } from "./api"; import { T } from "./i18n";
 const Ctx = createContext(); export const useApp = () => useContext(Ctx);
-const list = d => d.results ?? d;
+const list = d => { const a = d.results ?? d; return Array.isArray(a) ? a : []; };
 const retry = async (fn, n = 4) => { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (i >= n) throw e; await new Promise(r => setTimeout(r, 800 * (i + 1))); } } };
 
 export function Provider({ children }) {

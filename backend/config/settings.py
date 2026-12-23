@@ -12,8 +12,8 @@ DEBUG = os.getenv("DEBUG", "0") == "1"
 if not DEBUG and SECRET_KEY == "change-me":
     raise RuntimeError("SECRET_KEY o'rnatilmagan. backend/.env faylini yarating (README'ga qarang).")
 ALLOWED_HOSTS = ["tikuvchilik.pythonanywhere.com","localhost", "127.0.0.1"]
-CSRF_TRUSTED_ORIGINS = ["https://tikuvchilik-smoky.vercel.app", "http://localhost:5172"]
-CORS_ALLOWED_ORIGINS = ["http://localhost:5173", "https://tikuvchilik-smoky.vercel.app","http://localhost:5172"]
+CSRF_TRUSTED_ORIGINS = ["https://tikuvchilik-seven.vercel.app", "http://localhost:5172"]
+CORS_ALLOWED_ORIGINS = ["http://localhost:5173", "https://tikuvchilik-seven.vercel.app","http://localhost:5172"]
 INSTALLED_APPS = ["django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "rest_framework", "corsheaders", "django_filters", "api"]

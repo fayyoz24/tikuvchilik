@@ -8,8 +8,8 @@ from django.utils.html import format_html
 from .models import *
 
 # ---------- Umumiy yozuvlar ----------
-admin.site.site_header = "Gulnoza Atelier — boshqaruv paneli"
-admin.site.site_title = "Gulnoza Atelier"
+admin.site.site_header = "Chok — boshqaruv paneli"
+admin.site.site_title = "Chok"
 admin.site.index_title = "Xush kelibsiz! Nimani o'zgartirmoqchisiz?"
 admin.site.index_template = "admin/atelier_index.html"
 admin.site.unregister(Group)  # «Guruhlar» kerak emas, chalg'itadi

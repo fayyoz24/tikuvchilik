@@ -17,7 +17,7 @@ CATS = [("ayollar", "Ayollar kiyimlari", "Женская одежда", "Women's
 PRODUCTS = [
  ("ayollar", "Oltin atlas ko'ylak", "Платье из золотого атласа", "Golden satin dress", 195, None, "#c9a24a"),
  ("ayollar", "Milliy shoyi ko'ylak", "Национальное платье из шёлка", "Traditional silk dress", 155, 180, "#3b6ea5"),
- ("ayollar", "Ikat ko'ylak 'Gulnoza'", "Платье икат «Гулноза»", "Ikat dress 'Gulnoza'", 210, None, "#a8324f"),
+ ("ayollar", "Ikat ko'ylak 'Nilufar'", "Платье икат «Нилуфар»", "Ikat dress 'Nilufar'", 210, None, "#a8324f"),
  ("ayollar", "Zardo'zi nimcha", "Жилет с золотым шитьём", "Gold-embroidered vest", 175, None, "#8a1c2b"),
  ("ayollar", "Bekasam adras ko'ylak", "Платье из бекасама", "Bekasam adras dress", 140, 160, "#6b3fa0"),
  ("ayollar", "Kelin libosi", "Свадебный наряд невесты", "Bridal outfit", 890, 990, "#e8d9b5"),

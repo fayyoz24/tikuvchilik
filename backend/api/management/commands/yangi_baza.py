@@ -68,7 +68,7 @@ PRODUCTS = [
      ("Zich atlas matodan, oltin rangli naqshli", "Из плотного атласа с золотистым узором", "Dense satin with a golden pattern")),
     ("ayollar", "Milliy shoyi ko'ylak", "Национальное платье из шёлка", "Traditional silk dress", 155, 180, "#3b6ea5",
      ("Tabiiy shoyi matodan", "Из натурального шёлка", "Natural silk")),
-    ("ayollar", "Ikat ko'ylak 'Gulnoza'", "Платье икат «Гулноза»", "Ikat dress 'Gulnoza'", 210, None, "#a8324f",
+    ("ayollar", "Ikat ko'ylak 'Nilufar'", "Платье икат «Нилуфар»", "Ikat dress 'Nilufar'", 210, None, "#a8324f",
      ("Qo'lda bo'yalgan ikat (abrbandi) matodan", "Из ткани икат ручной окраски", "Hand-dyed ikat fabric")),
     ("ayollar", "Zardo'zi nimcha", "Жилет с золотым шитьём", "Gold-embroidered vest", 175, None, "#8a1c2b",
      ("Baxmal ustiga qo'lda zardo'zi tikilgan", "Бархат с ручной золотой вышивкой", "Velvet with hand gold embroidery")),
@@ -169,7 +169,7 @@ def phone():
 # Mahsulot nomi -> (shakl, mato naqshi). Rasmlar chiziladi (foto emas): api/illustrate.py
 LOOK = {
     "Oltin atlas ko'ylak": ("dress", "satin"), "Milliy shoyi ko'ylak": ("dress", "adras"),
-    "Ikat ko'ylak 'Gulnoza'": ("dress", "ikat"), "Zardo'zi nimcha": ("vest", "zardozi"),
+    "Ikat ko'ylak 'Nilufar'": ("dress", "ikat"), "Zardo'zi nimcha": ("vest", "zardozi"),
     "Bekasam adras ko'ylak": ("dress", "adras"), "Kelin libosi": ("bridal", "zardozi"),
     "Milliy adras to'n": ("robe", "adras"), "Zarbof chopon": ("robe", "brocade"),
     "Oq milliy ko'ylak": ("shirt", "plain"), "Belbog' (kamar)": ("belt", "adras"),
@@ -235,10 +235,10 @@ class Command(BaseCommand):
     def _settings(self, everything):
         s, created = SiteSettings.objects.get_or_create(pk=1)
         if created or everything:
-            s.brand_name = "Gulnoza Atelier"
+            s.brand_name = s.brand_name or "Chok"
             s.phone, s.whatsapp = "+998 90 123 45 67", "+998901234567"
             s.work_hours = "Dushanba – Shanba: 9:00 – 18:00 (yakshanba dam olish kuni)"
-            s.instagram, s.telegram = "https://instagram.com/gulnozaatelier", "https://t.me/gulnozaatelier"
+            s.instagram, s.telegram = "https://instagram.com/chok", "https://t.me/chok"
             s.stat_products, s.stat_clients, s.stat_masters = 180, 950, 14
             s.footer_uz = ""  # init_site shularni to'ldiradi
             s.save()

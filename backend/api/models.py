@@ -88,9 +88,9 @@ class SiteSettings(models.Model):
     address_uz = models.CharField(max_length=250, blank=True); address_ru = models.CharField(max_length=250, blank=True); address_en = models.CharField(max_length=250, blank=True)
     work_hours = models.CharField(max_length=120, default="Dushanba - Shanba: 9:00 - 18:00")
     instagram = models.URLField(blank=True); telegram = models.URLField(blank=True)
-    hero_title_uz = models.CharField(max_length=120, default="Gulnoza Atelier"); hero_title_ru = models.CharField(max_length=120, blank=True); hero_title_en = models.CharField(max_length=120, blank=True)
+    hero_title_uz = models.CharField(max_length=120, default="Chok"); hero_title_ru = models.CharField(max_length=120, blank=True); hero_title_en = models.CharField(max_length=120, blank=True)
     hero_sub_uz = models.CharField(max_length=250, blank=True); hero_sub_ru = models.CharField(max_length=250, blank=True); hero_sub_en = models.CharField(max_length=250, blank=True)
-    brand_name = models.CharField(max_length=80, default="Gulnoza Atelier"); logo = models.ImageField(upload_to="site/", blank=True)
+    brand_name = models.CharField(max_length=80, default="Chok"); logo = models.ImageField(upload_to="site/", blank=True)
     whatsapp = models.CharField(max_length=30, blank=True)
     color_primary = models.CharField(max_length=7, default="#2438c9"); color_accent = models.CharField(max_length=7, default="#e8c547"); color_dark = models.CharField(max_length=7, default="#111a3a")
     footer_uz = models.CharField(max_length=250, blank=True); footer_ru = models.CharField(max_length=250, blank=True); footer_en = models.CharField(max_length=250, blank=True)
@@ -189,7 +189,7 @@ helpify(SiteSettings,
         brand_name="Saytning tepasida va brauzer yorlig'ida chiqadi",
         logo="Kichik, fonsiz (PNG) rasm yaxshi. Bo'lmasa, faqat brend nomi chiqadi",
         phone="Masalan: +998 90 123 45 67", whatsapp="Masalan: +998901234567 (bo'sh joysiz)",
-        instagram="To'liq havola. Masalan: https://instagram.com/gulnozaatelier", telegram="To'liq havola. Masalan: https://t.me/gulnozaatelier",
+        instagram="To'liq havola. Masalan: https://instagram.com/chok", telegram="To'liq havola. Masalan: https://t.me/chok",
         work_hours="Masalan: Dushanba - Shanba: 9:00 - 18:00",
         color_primary="Tugmalar va asosiy yozuvlar rangi. Rangli katakni bosib tanlang",
         color_accent="Chiroyli chiziqlar va belgilar rangi", color_dark="To'q fon va ba'zi bloklar rangi",

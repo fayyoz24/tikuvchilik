@@ -199,7 +199,30 @@ def shape_slipper():
     return [spline(pts, 10)]
 
 
-SHAPES = {"dress": lambda: shape_dress("dress"), "bridal": lambda: shape_dress("bridal"), "kids": lambda: shape_dress("kids"),
+def shape_jacket():
+    r = [(0, 420), (70, 330), (100, 295), (220, 300), (300, 345), (385, 930), (300, 955), (235, 560), (245, 1110), (0, 1120)]
+    return [sym(r)]
+
+
+def shape_pants():
+    return [[(CX - 210, 360), (CX + 210, 360), (CX + 260, 1380), (CX + 70, 1380), (CX, 660), (CX - 70, 1380), (CX - 260, 1380)]]
+
+
+def shape_skirt():
+    return [sym([(0, 500), (170, 500), (360, 1250), (180, 1300), (0, 1310)])]
+
+
+def shape_apron():
+    return [sym([(0, 350), (130, 350), (150, 600), (330, 660), (290, 1350), (0, 1360)])]
+
+
+def shape_curtain():
+    return [[(130, 330), (540, 330), (500, 800), (300, 1000), (470, 1400), (130, 1400)],
+            [(1070, 330), (660, 330), (700, 800), (900, 1000), (730, 1400), (1070, 1400)]]
+
+
+SHAPES = {"jacket": shape_jacket, "pants": shape_pants, "skirt": shape_skirt, "apron": shape_apron, "curtain": shape_curtain,
+          "dress": lambda: shape_dress("dress"), "bridal": lambda: shape_dress("bridal"), "kids": lambda: shape_dress("kids"),
           "vest": shape_vest, "robe": shape_robe, "shirt": shape_shirt, "doppi": shape_doppi, "scarf": shape_scarf,
           "belt": shape_belt, "boot": shape_boot, "slipper": shape_slipper}
 
@@ -216,6 +239,31 @@ def details(d, shape, base, trim):
         for k in range(-4, 5):                                                       # etak burmalari
             d.line([(CX + k * 16, wy + 20), (CX + k * (150 if shape != "kids" else 110), bot - 20)], fill=dk, width=3)
         d.line([(CX - 260, bot - 40), (CX + 260, bot - 40)], fill=trim, width=12)   # etak hoshiyasi
+    elif shape == "jacket":
+        d.polygon([(CX - 100, 295), (CX, 720), (CX + 100, 295), (CX, 340)], fill=(238, 238, 232))
+        for side in (-1, 1):
+            d.line([(CX + side * 100, 295), (CX + side * 135, 470), (CX, 720)], fill=dk, width=10)
+            d.line([(CX + side * 90, 880), (CX + side * 200, 880)], fill=dk, width=8)
+        d.line([(CX, 720), (CX, 1115)], fill=dk, width=6)
+        for y in (770, 880):
+            d.ellipse([CX - 34, y - 14, CX - 6, y + 14], fill=dk)
+    elif shape == "pants":
+        d.line([(CX - 212, 420), (CX + 212, 420)], fill=dk, width=10)
+        d.line([(CX, 420), (CX, 660)], fill=dk, width=6)
+        for side in (-1, 1):
+            d.line([(CX + side * 110, 440), (CX + side * 165, 1370)], fill=dk, width=4)
+    elif shape == "skirt":
+        d.line([(CX - 180, 540), (CX + 180, 540)], fill=dk, width=12)
+        for k in range(-4, 5):
+            d.line([(CX + k * 34, 550), (CX + k * 75, 1280)], fill=dk, width=4)
+    elif shape == "apron":
+        d.line([(CX - 320, 670), (CX + 320, 670)], fill=dk, width=14)
+        d.rectangle([CX - 150, 850, CX + 150, 1050], outline=dk, width=8)
+    elif shape == "curtain":
+        for x in range(170, 1060, 75):
+            d.line([(x, 340), (x, 1390)], fill=dk, width=5)
+        for x0, x1 in ((140, 520), (680, 1060)):
+            d.line([(x0, 900), (x1, 900)], fill=trim, width=24)
     elif shape == "vest":
         d.line([(CX, 420), (CX, 1085)], fill=trim, width=14)
         d.line([(CX - 215, 1050), (CX + 215, 1050)], fill=trim, width=14)
